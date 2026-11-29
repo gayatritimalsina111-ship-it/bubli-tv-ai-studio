@@ -1,82 +1,97 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bubli TV AI Studio</title>
 <style>
-:root{--bg:#f7f5ff;--panel:#fff;--ink:#25213a;--muted:#706b82;--purple:#7654d6;--pink:#ff8fb8;--line:#e9e3f5} 
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f5ff,#fff6fb);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px max(18px,calc((100% - 1120px)/2));background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(22px,4vw,30px);margin:0}header p{margin:3px 0 0;color:var(--muted)}main{max-width:1120px;margin:24px auto;padding:0 16px 48px}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tab,button{border:0;border-radius:12px;padding:10px 14px;background:#eee9fb;color:#48377e;font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--purple);color:white}.tab:focus,button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #c8b8ff;outline-offset:2px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 30px #4d32800b;margin-bottom:16px}
-h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
-label{display:block;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;border:1px solid #dcd5e9;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:100px;resize:vertical}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.character{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}.avatar{width:56px;height:56px;border-radius:14px;background:#f0eaff;display:grid;place-items:center;font-size:30px;flex:none}.character input{margin-top:5px}.scene{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.scene-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{font-size:12px;padding:3px 8px;border-radius:20px;background:#f3efff;color:#6446b2}.hidden{display:none!important}.notice{background:#fff6df;border:1px solid #f2dfaa;border-radius:12px;padding:12px;color:#72551a}.success{background:#eaf8ef;border:1px solid #bfe8cb;border-radius:12px;padding:12px;color:#245c36}.small{font-size:13px}footer{text-align:center;color:var(--muted);padding:18px}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff4fc;color:#49344f}
+header{background:linear-gradient(120deg,#ec83d5,#8978f5);padding:28px 15px;text-align:center;color:white}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{max-width:750px;margin:25px auto;padding:20px}
+.card{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #ddc6df;margin-bottom:20px}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dfc8e6;border-radius:10px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button{border:0;border-radius:12px;padding:14px 20px;background:#e77bc9;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#c84eaa}
+.secondary{background:#8070df}
+#output{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#8b6c91}
+</style>
+</head>
 <body>
-<header><div><h1>🌈 Bubli TV AI Studio</h1><p>Your nursery-rhyme planning and character studio</p></div><span class="pill">Free starter edition · saves in this browser</span></header>
+<header>
+<h1>🌈 Bubli TV AI Studio</h1>
+<p>Create magical nursery rhyme video plans!</p>
+</header>
+
 <main>
-<div class="tabs">
-<button class="tab active" data-tab="studio">Video studio</button><button class="tab" data-tab="characters">Characters & voices</button><button class="tab" data-tab="projects">Projects & export</button>
+<div class="card">
+<h2>🎬 Create Your Video</h2>
+<label>Video Topic or Full Prompt</label>
+<textarea id="topic" placeholder="Example: The Magical Rainbow Unicorn. Or paste your complete YouTube Shorts prompt here..."></textarea>
+
+<label>Video Duration</label>
+<select id="duration">
+<option value="30">30 Seconds</option>
+<option value="60">60 Seconds</option>
+<option value="180">3 Minutes</option>
+<option value="300">5 Minutes</option>
+<option value="480">8 Minutes</option>
+</select>
+
+<label>Video Format</label>
+<select id="format">
+<option>Vertical 9:16 - YouTube Shorts</option>
+<option>Horizontal 16:9 - YouTube Videos</option>
+</select>
+
+<button onclick="generate()">✨ Generate Video Plan</button>
 </div>
-<section id="studio" class="view">
-<div class="panel"><h2>🎬 Create a video plan</h2><p class="muted">Write a topic and generate a scene-by-scene storyboard. This starter creates a production plan; it does not yet render animated video.</p>
-<div class="grid"><div><label for="topic">Video topic</label><input id="topic" value="The Magical Rainbow Unicorn" placeholder="e.g. Five Little Ducks"></div><div><label for="format">Video format</label><select id="format"><option value="long">YouTube video · 3–6 minutes</option><option value="short">YouTube Shorts · 9:16</option></select></div><div><label for="duration">Target duration</label><select id="duration"><option value="180">3 minutes</option><option value="240" selected>4 minutes</option><option value="300">5 minutes</option><option value="360">6 minutes</option><option value="30">30-second Short</option><option value="45">45-second Short</option><option value="60">60-second Short</option></select></div></div>
-<label for="notes">Story idea / special instructions</label><textarea id="notes" placeholder="Describe the adventure, learning goal, setting, or rhyme style...">A cheerful adventure with a rainbow unicorn. Keep the mood gentle, playful and suitable for young children. Give every scene clear actions and simple dialogue.</textarea>
-<label>Characters in this video</label><div id="cast" class="grid"></div>
-<div class="actions"><button class="primary" id="generate">✨ Generate scene plan</button><button id="sample">Load sample idea</button></div></div>
-<div class="panel"><div class="scene-top"><h2>📝 Storyboard</h2><span id="sceneCount" class="pill">No scenes yet</span></div><div id="storyboard" class="muted">Your scenes will appear here. Generate a plan to get started.</div></div>
-</section>
-<section id="characters" class="view hidden">
-<div class="panel"><h2>🐻 Character library</h2><p class="muted">Edit descriptions and assign a browser voice. For consistent visuals, upload a reference image for each character. Your data is saved locally in this browser.</p><div id="characterList" class="grid"></div>
-<div class="actions"><button class="primary" id="addCharacter">＋ Add custom character</button><button id="saveCharacters">Save character library</button></div><div id="voiceStatus" class="small muted"></div></div>
-<div class="notice small">Voice note: speech playback uses voices available on the device/browser. Voice names and availability differ across devices. For a permanent identical character voice in exported videos, a licensed text-to-speech provider and server-side audio generation will be needed in a later version.</div>
-</section>
-<section id="projects" class="view hidden">
-<div class="panel"><h2>📦 Projects & export</h2><p class="muted">Export your storyboard and character setup as JSON so you can keep a backup or use it in the next production stage.</p><div class="actions"><button class="primary" id="exportProject">Download project JSON</button><button id="exportText">Download storyboard TXT</button><button id="print">Print storyboard</button></div><p id="exportStatus" class="small muted"></p></div>
-<div class="panel"><h2>🔧 What this starter can and cannot do</h2><div class="success small">Working now: character library, custom characters, local saving, scene-plan generation, storyboard editing, browser voice preview, and project export.</div><div class="notice small" style="margin-top:10px">Not included yet: AI-generated 3D animation, automatic lip-sync video, original music generation, cloud accounts, or MP4 rendering. Those require separate models/APIs and compute. “Free to start” can cover the website prototype, but unlimited AI video generation is not realistically free.</div></div>
-</section>
-<footer>Made for creative planning · Keep your own backups of character reference images and projects.</footer>
+
+<div class="card">
+<h2>📝 Your Video Plan</h2>
+<div id="output">Your generated video plan will appear here.</div>
+<button class="secondary" onclick="copyPlan()">📋 Copy Plan</button>
+</div>
+
+<div class="card">
+<h3>🌟 Official Bubli TV Characters</h3>
+<p>Daddy • Mommy • Boo • Lily • Baby • Elephant Ellie • Bunny Bing • Teddy Bear • Chick Chika</p>
+<p>Keep all nine official characters consistent in every video.</p>
+</div>
 </main>
+
+<footer>Made with ❤️ for Bubli TV</footer>
+
 <script>
-const starter=[
-{name:"Daddy",emoji:"👨",desc:"Dad with brown swept-up hair and a green shirt.",voice:"",image:""},
-{name:"Mommy",emoji:"👩",desc:"Mom with long brown hair and a purple floral dress.",voice:"",image:""},
-{name:"Boo",emoji:"🧒",desc:"Young boy with brown hair, red shirt and blue overalls.",voice:"",image:""},
-{name:"Lily",emoji:"👧",desc:"Young girl with brown hair in two ponytails with pink bows and a pink dress.",voice:"",image:""},
-{name:"Baby",emoji:"👶",desc:"Sweet baby wearing a yellow outfit.",voice:"",image:""},
-{name:"Elephant Ellie",emoji:"🐘",desc:"Lavender elephant with pink inner ears and an orange-red star scarf.",voice:"",image:""},
-{name:"Bunny Bing",emoji:"🐰",desc:"White bunny with a pink bow.",voice:"",image:""},
-{name:"Teddy Bear",emoji:"🧸",desc:"Brown teddy bear with a blue bow tie.",voice:"",image:""},
-{name:"Chick Chika",emoji:"🐥",desc:"Small cheerful yellow chick.",voice:"",image:""}
-];
-let characters=JSON.parse(localStorage.getItem("bubliChars")||"null")||starter;
-let scenes=[];
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("bubliChars",JSON.stringify(characters))}
-function renderCast(){ $("cast").innerHTML=characters.map((c,i)=>`<label class="character"><input type="checkbox" class="castcheck" value="${i}" ${i<5?"checked":""} style="width:auto"><span>${c.emoji} ${esc(c.name)}</span></label>`).join("")}
-function renderCharacters(){ $("characterList").innerHTML=characters.map((c,i)=>`<div class="character" style="align-items:flex-start"><div class="avatar">${c.emoji||"⭐"}</div><div style="min-width:0;flex:1"><label>Name</label><input data-i="${i}" data-k="name" value="${esc(c.name)}"><label>Appearance reference / fixed description</label><textarea data-i="${i}" data-k="desc">${esc(c.desc||"")}</textarea><label>Voice</label><select data-i="${i}" data-k="voice" class="voice-select"><option value="">Default device voice</option></select><label>Reference image (optional)</label><input type="file" accept="image/*" data-i="${i}" class="image-upload"><span class="small muted">${c.image?"Reference image saved in this browser":"No image uploaded"}</span><div class="actions"><button data-speak="${i}">▶ Test voice</button><button data-delete="${i}">Delete</button></div></div></div>`).join("");
-document.querySelectorAll(".voice-select").forEach(sel=>{let voices=speechSynthesis.getVoices();voices.forEach(v=>{let o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o)});sel.value=characters[+sel.dataset.i].voice||""});
-$("voiceStatus").textContent=speechSynthesis.getVoices().length+" voices currently available on this device.";
+function generate(){
+const topic=document.getElementById('topic').value.trim();
+const duration=Number(document.getElementById('duration').value);
+const format=document.getElementById('format').value;
+if(!topic){alert('Please enter a video topic or prompt!');return;}
+
+const count=Math.ceil(duration/8);
+const characters="Daddy, Mommy, Boo, Lily, Baby, Elephant Ellie, Bunny Bing, Teddy Bear and Chick Chika.";
+let result=`BUBLI TV AI STUDIO\n\nTITLE: ${topic}\nDURATION: ${duration} seconds\nFORMAT: ${format}\n\nCHARACTER GUIDE:\n${characters}\nUse only the official nine characters. Keep their designs, clothes, colours and appearances consistent.\n\nVISUAL STYLE:\nHigh-quality colourful 3D nursery rhyme animation, cheerful expressions, soft lighting, smooth movement, bright environments and child-friendly storytelling.\n\nSCENE BREAKDOWN:\n`;
+
+for(let i=0;i<count;i++){
+let start=i*8;
+let end=Math.min(start+8,duration);
+result+=`\nSCENE ${i+1} (${start}-${end} seconds)\nTopic: ${topic}\nCreate a continuous scene that develops the story naturally. Show the official Bubli TV characters interacting with the environment. Include expressive animation, clear actions, camera movement and synchronized character lip movements whenever dialogue or singing occurs. Maintain visual continuity with the previous scene.\n`;
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderScenes(){ $("sceneCount").textContent=scenes.length?scenes.length+" scenes":"No scenes";$("storyboard").innerHTML=scenes.length?scenes.map((s,i)=>`<div class="scene"><div class="scene-top"><strong>Scene ${i+1} · ${esc(s.time)}</strong><span class="pill">${esc(s.cast)}</span></div><label>Visual action</label><textarea data-scene="${i}" data-field="visual">${esc(s.visual)}</textarea><label>Dialogue / lyrics</label><textarea data-scene="${i}" data-field="audio">${esc(s.audio)}</textarea><label>Camera / animation notes</label><textarea data-scene="${i}" data-field="camera">${esc(s.camera)}</textarea></div>`).join(""):"Your scenes will appear here."}
-function generate(){let topic=$("topic").value.trim()||"Bubli TV Adventure",duration=+$("duration").value,short=$("format").value==="short";let chosen=[...document.querySelectorAll(".castcheck:checked")].map(x=>characters[+x.value]);if(!chosen.length)chosen=characters.slice(0,3);let count=short?Math.max(3,Math.ceil(duration/8)):Math.max(8,Math.ceil(duration/25));let beats=["A bright, welcoming opening introduces the setting and the friends.","The friends discover something surprising and react with excitement.","A playful challenge invites everyone to participate.","The friends try a kind and clever solution together.","A musical moment repeats the main idea with simple actions.","The adventure grows more colourful as everyone joins in.","The friends help one another and celebrate small successes.","A cheerful finale repeats the main message and waves goodbye."];
-scenes=Array.from({length:count},(_,i)=>{let a=chosen[i%chosen.length],b=chosen[(i+1)%chosen.length];return {time:`${Math.round(i*duration/count)}–${Math.round((i+1)*duration/count)} sec`,cast:[a.name,b.name].join(", "),visual:`${beats[i%beats.length]} Topic: ${topic}. ${a.name} performs a clear, friendly action; ${b.name} reacts. Keep the exact saved character designs, colours, clothing and proportions.`,audio:`Narrator: Welcome to ${topic}!\\n${a.name}: ${["Come and play!","Look what we found!","Let's try together!","We can do it!"][i%4]}\\n${b.name}: Hooray!`,camera:"Bright polished 3D preschool-cartoon look, soft lighting, smooth simple movement, expressive faces, clear staging. Keep character identities consistent. Use gentle camera movement and allow time for mouth movement during spoken lines."}});renderScenes();saveProject();}
-function saveProject(){localStorage.setItem("bubliLastProject",JSON.stringify({topic:$("topic").value,format:$("format").value,duration:$("duration").value,notes:$("notes").value,scenes,characters}))}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="characters")renderCharacters()});
-$("generate").onclick=generate;$("sample").onclick=()=>{$("topic").value="Five Little Ducks Splashing Fun";$("notes").value="A gentle counting rhyme at a sunny pond. Friends take turns counting, helping and celebrating.";generate()};
-$("storyboard").addEventListener("input",e=>{let i=e.target.dataset.scene;if(i!==undefined){scenes[+i][e.target.dataset.field]=e.target.value;saveProject()}});
-$("characterList").addEventListener("input",e=>{let i=e.target.dataset.i,k=e.target.dataset.k;if(i!==undefined&&k){characters[+i][k]=e.target.value;save()}});
-$("characterList").addEventListener("change",e=>{let i=e.target.dataset.i;if(i!==undefined&&e.target.dataset.k){characters[+i][e.target.dataset.k]=e.target.value;save()}if(e.target.classList.contains("image-upload")){let file=e.target.files[0];if(file){let r=new FileReader();r.onload=()=>{characters[+i].image=r.result;save();renderCharacters()};r.readAsDataURL(file)}}});
-$("characterList").addEventListener("click",e=>{let i=e.target.dataset.speak;if(i!==undefined){let c=characters[+i],u=new SpeechSynthesisUtterance("Hello! I am "+c.name+". Let's sing and play!");let v=speechSynthesis.getVoices().find(x=>x.name===c.voice);if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}let d=e.target.dataset.delete;if(d!==undefined){characters.splice(+d,1);save();renderCharacters();renderCast()}});
-$("addCharacter").onclick=()=>{characters.push({name:"New Friend",emoji:"⭐",desc:"Describe this character's fixed appearance.",voice:"",image:""});save();renderCharacters();renderCast()};
-$("saveCharacters").onclick=()=>{save();$("voiceStatus").textContent="Character library saved in this browser."};
-function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-$("exportProject").onclick=()=>{saveProject();download("bubli-tv-project.json",JSON.stringify({topic:$("topic").value,format:$("format").value,duration:$("duration").value,notes:$("notes").value,characters,scenes},null,2),"application/json");$("exportStatus").textContent="Project JSON exported."};
-$("exportText").onclick=()=>download("bubli-tv-storyboard.txt",scenes.map((s,i)=>`SCENE ${i+1} (${s.time})\nCAST: ${s.cast}\nVISUAL: ${s.visual}\nDIALOGUE/LYRICS:\n${s.audio}\nCAMERA: ${s.camera}`).join("\n\n"),"text/plain");
-$("print").onclick=()=>window.print();
-speechSynthesis.onvoiceschanged=()=>{if(!$("characters").classList.contains("hidden"))renderCharacters()};
-renderCast();let saved=JSON.parse(localStorage.getItem("bubliLastProject")||"null");if(saved){$("topic").value=saved.topic||$("topic").value;$("format").value=saved.format||"long";$("duration").value=saved.duration||"240";$("notes").value=saved.notes||"";scenes=saved.scenes||[];renderScenes()}
-</script></body></html>
+result+=`\nAUDIO:\nCreate cheerful original nursery rhyme music, suitable singing, clear vocals and synchronized lip movements.\n\nENDING:\nFinish with a joyful Bubli TV family moment and a friendly invitation to subscribe.\n\nIMPORTANT:\nThis is a video plan and prompt draft, not a rendered video. Generate each scene using a connected AI video-generation service.`;
+document.getElementById('output').textContent=result;
+}
+function copyPlan(){
+const text=document.getElementById('output').textContent;
+if(text==="Your generated video plan will appear here."){alert('Generate a plan first!');return;}
+navigator.clipboard.writeText(text).then(()=>alert('Video plan copied!')).catch(()=>alert('Please select and copy the plan manually.'));
+}
+</script>
+</body>
+</html>
